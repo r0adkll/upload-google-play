@@ -61,14 +61,14 @@ test("invalid status fails validation", async () => {
 })
 
 test("invalid user fraction fails validation", async () => {
-    const testValues = [0, 1, -1, 2, NaN]
+    const testValues = [1.1, 0, -1, 2, NaN]
     for (const value of testValues) {
         await expect(validateUserFraction(value)).rejects.toThrow()
     }
 })
 
 test("valid user fraction passes validation", async () => {
-    const testValues = [0.1, 0.9, 0.5, undefined]
+    const testValues = [1, 0.1, 0.9, 0.5, undefined]
     for (const value of testValues) {
         await validateUserFraction(value)
     }
